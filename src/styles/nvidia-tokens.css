@@ -1,0 +1,605 @@
+/* ============================================================
+   NVIDIA DESIGN SYSTEM — CSS Custom Properties
+   Source of Truth: DESIGN.md (version: alpha)
+   Font: Inter (open-source substitute for NVIDIA Current font)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+
+:root {
+  /* ── Colors: Brand & Accent ── */
+  --nv-primary:            #76b900;   /* NVIDIA Green — single accent */
+  --nv-on-primary:         #000000;
+  --nv-primary-dark:       #5a8d00;   /* pressed state */
+  --nv-accent-green-pale:  #bff230;
+
+  /* ── Colors: Surface ── */
+  --nv-canvas:             #ffffff;   /* body background */
+  --nv-surface-soft:       #f7f7f7;   /* breadcrumb, sub-nav, alternating rows */
+  --nv-surface-dark:       #000000;   /* hero, footer, primary nav */
+  --nv-surface-elevated:   #1a1a1a;   /* nested dark panels */
+  --nv-hairline:           #cccccc;   /* 1px card border on canvas */
+  --nv-hairline-strong:    #5e5e5e;   /* 1px divider on dark surfaces */
+
+  /* ── Colors: Text ── */
+  --nv-ink:                #000000;   /* headlines & body on canvas */
+  --nv-body:               #1a1a1a;   /* paragraph text */
+  --nv-mute:               #757575;   /* metadata, separators */
+  --nv-stone:              #898989;   /* least-emphasis, disabled */
+  --nv-ash:                #a7a7a7;   /* disabled icon, faint utility */
+  --nv-on-dark:            #ffffff;   /* text on surface-dark */
+  --nv-on-dark-mute:       rgba(255,255,255,0.7); /* secondary on dark */
+
+  /* ── Colors: Semantic ── */
+  --nv-link-blue:          #0046a4;   /* ONLY for inline prose links */
+  --nv-error:              #e52020;
+  --nv-error-deep:         #650b0b;
+  --nv-warning:            #df6500;
+  --nv-warning-bright:     #ef9100;
+  --nv-success-deep:       #3f8500;
+
+  /* ── Colors: Editorial Accents (use sparingly) ── */
+  --nv-accent-purple:      #952fc6;
+  --nv-accent-purple-deep: #4d1368;
+  --nv-accent-purple-pale: #f9d4ff;
+  --nv-accent-yellow-pale: #feeeb2;
+
+  /* ── Border Radius ── */
+  --nv-rounded-none:       0px;
+  --nv-rounded-xs:         1px;
+  --nv-rounded-sm:         2px;   /* every interactive element */
+  --nv-rounded-full:       9999px; /* avatars, social icons ONLY */
+
+  /* ── Spacing ── */
+  --nv-space-xxs:          2px;
+  --nv-space-xs:           4px;
+  --nv-space-sm:           8px;
+  --nv-space-md:           12px;
+  --nv-space-lg:           16px;
+  --nv-space-xl:           24px;
+  --nv-space-xxl:          32px;
+  --nv-space-section:      64px;
+
+  /* ── Typography: Font Family ── */
+  --nv-font:             "DM Sans", sans-serif;
+
+  /* ── Typography: display-xl ── */
+  /* Hero headline: 56px is the sweet spot for portfolio sites — big impact, still readable */
+  --nv-fs-display-xl:      56px;
+  --nv-fw-display-xl:      700;
+  --nv-lh-display-xl:      1.1;
+
+  /* ── Typography: display-lg ── */
+  /* Section title alternative: stays at 40px for clear visual hierarchy */
+  --nv-fs-display-lg:      40px;
+  --nv-fw-display-lg:      700;
+  --nv-lh-display-lg:      1.2;
+
+  /* ── Typography: heading-xl ── */
+  /* Card/content heading: 30px is large enough to anchor a content block */
+  --nv-fs-heading-xl:      30px;
+  --nv-fw-heading-xl:      700;
+  --nv-lh-heading-xl:      1.3;
+
+  /* ── Typography: heading-lg ── */
+  /* Section subhead / description: 18px with weight 400 for readable paragraph-scale text */
+  --nv-fs-heading-lg:      18px;
+  --nv-fw-heading-lg:      400;
+  --nv-lh-heading-lg:      1.7;
+
+  /* ── Typography: heading-md ── */
+  /* Form heading / card subtitle: 20px, bold */
+  --nv-fs-heading-md:      20px;
+  --nv-fw-heading-md:      700;
+  --nv-lh-heading-md:      1.4;
+
+  /* ── Typography: heading-sm ── */
+  /* Contact info label heading: 17px, bold */
+  --nv-fs-heading-sm:      17px;
+  --nv-fw-heading-sm:      700;
+  --nv-lh-heading-sm:      1.5;
+
+  /* ── Typography: card-title ── */
+  /* Project card title: sits at 18px — below heading-md, above body */
+  --nv-fs-card-title:      18px;
+  --nv-fw-card-title:      700;
+  --nv-lh-card-title:      1.4;
+
+  /* ── Typography: body-md ── */
+  /* Default body text: 16px is the WCAG-recommended minimum for readability */
+  --nv-fs-body-md:         18px;
+  --nv-fw-body-md:         400;
+  --nv-lh-body-md:         1.6;
+
+  /* ── Typography: body-strong ── */
+  /* Emphasised body: same size as body-md, just bold */
+  --nv-fs-body-strong:     16px;
+  --nv-fw-body-strong:     600;
+  --nv-lh-body-strong:     1.6;
+
+  /* ── Typography: body-sm ── */
+  /* Secondary/supporting text: 14px — clearly smaller than body-md */
+  --nv-fs-body-sm:         14px;
+  --nv-fw-body-sm:         400;
+  --nv-lh-body-sm:         1.6;
+
+  /* ── Typography: button-lg ── */
+  --nv-fs-button-lg:       17px;
+  --nv-fw-button-lg:       700;
+  --nv-lh-button-lg:       1.25;
+
+  /* ── Typography: button-md ── */
+  /* Standard button: 15px — slightly smaller than body for contained feel */
+  --nv-fs-button-md:       15px;
+  --nv-fw-button-md:       700;
+  --nv-lh-button-md:       1.25;
+
+  /* ── Typography: button-sm ── */
+  --nv-fs-button-sm:       14px;
+  --nv-fw-button-sm:       700;
+  --nv-lh-button-sm:       1.25;
+  --nv-ls-button-sm:       0.2px;
+
+  /* ── Typography: link-md ── */
+  --nv-fs-link-md:         15px;
+  --nv-fw-link-md:         400;
+  --nv-lh-link-md:         1.6;
+
+  /* ── Typography: caption-md ── */
+  /* Eyebrow labels / metadata: 12px, bold, uppercase — clear small but legible */
+  --nv-fs-caption-md:      12px;
+  --nv-fw-caption-md:      700;
+  --nv-lh-caption-md:      1.5;
+
+  /* ── Typography: caption-sm ── */
+  /* Secondary metadata: 12px, regular weight — WCAG minimum for supporting text */
+  --nv-fs-caption-sm:      12px;
+  --nv-fw-caption-sm:      400;
+  --nv-lh-caption-sm:      1.5;
+
+  /* ── Typography: caption-xs ── */
+  /* Disclaimer/legal: 11px — use sparingly, never for critical info */
+  --nv-fs-caption-xs:      11px;
+  --nv-fw-caption-xs:      600;
+  --nv-lh-caption-xs:      1.5;
+
+  /* ── Typography: utility-xs ── */
+  /* Micro-label (badge, chip): 10px bold — only for short uppercase strings */
+  --nv-fs-utility-xs:      10px;
+  --nv-fw-utility-xs:      700;
+  --nv-lh-utility-xs:      1.5;
+
+  /* ── Shadow ── */
+  /* Only on sticky chrome bars — never on cards */
+  --nv-shadow-sticky:      0 0 5px 0 rgba(0,0,0,0.3);
+
+  /* ── Component: utility-bar ── */
+  --nv-utility-bar-h:      32px;
+
+  /* ── Component: primary-nav ── */
+  --nv-nav-h:              64px;
+
+  /* ── Component: breadcrumb-bar ── */
+  --nv-breadcrumb-h:       48px;
+
+  /* ── Component: sub-nav-strip ── */
+  --nv-subnav-h:           56px;
+
+  /* ── Component: button-primary ── */
+  --nv-btn-primary-pad:    11px 24px;
+  --nv-btn-primary-h:      44px;
+
+  /* ── Component: button-outline ── */
+  --nv-btn-outline-pad:    11px 13px;
+
+  /* ── Component: pill-tab ── */
+  --nv-pill-tab-pad:       10px 18px;
+
+  /* ── Component: text-input ── */
+  --nv-input-pad:          12px 16px;
+  --nv-input-h:            44px;
+
+  /* ── Component: corner-square ── */
+  --nv-corner-sq:          12px;
+
+  /* ── Layout ── */
+  --nv-max-width:          1280px;
+  --nv-gutter:             15px;
+}
+
+/* ── Utility classes tied to NVIDIA tokens ── */
+
+/* Font base */
+.nv-font {
+  font-family: var(--nv-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography helpers */
+.nv-display-xl {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-display-xl);
+  font-weight: var(--nv-fw-display-xl);
+  line-height: var(--nv-lh-display-xl);
+  letter-spacing: 0;
+}
+.nv-display-lg {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-display-lg);
+  font-weight: var(--nv-fw-display-lg);
+  line-height: var(--nv-lh-display-lg);
+  letter-spacing: 0;
+}
+.nv-heading-xl {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-heading-xl);
+  font-weight: var(--nv-fw-heading-xl);
+  line-height: var(--nv-lh-heading-xl);
+}
+.nv-heading-lg {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-heading-lg);
+  font-weight: var(--nv-fw-heading-lg);
+  line-height: var(--nv-lh-heading-lg);
+}
+.nv-heading-md {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-heading-md);
+  font-weight: var(--nv-fw-heading-md);
+  line-height: var(--nv-lh-heading-md);
+}
+.nv-card-title {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-card-title);
+  font-weight: var(--nv-fw-card-title);
+  line-height: var(--nv-lh-card-title);
+}
+.nv-body-md {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-body-md);
+  font-weight: var(--nv-fw-body-md);
+  line-height: var(--nv-lh-body-md);
+}
+.nv-body-strong {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-body-strong);
+  font-weight: var(--nv-fw-body-strong);
+  line-height: var(--nv-lh-body-strong);
+}
+.nv-body-sm {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-body-sm);
+  font-weight: var(--nv-fw-body-sm);
+  line-height: var(--nv-lh-body-sm);
+}
+.nv-button-md {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-md);
+  font-weight: var(--nv-fw-button-md);
+  line-height: var(--nv-lh-button-md);
+}
+.nv-button-sm {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-sm);
+  font-weight: var(--nv-fw-button-sm);
+  line-height: var(--nv-lh-button-sm);
+  letter-spacing: var(--nv-ls-button-sm);
+}
+.nv-caption-md {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-caption-md);
+  font-weight: var(--nv-fw-caption-md);
+  line-height: var(--nv-lh-caption-md);
+  text-transform: uppercase;
+}
+.nv-caption-sm {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-caption-sm);
+  font-weight: var(--nv-fw-caption-sm);
+  line-height: var(--nv-lh-caption-sm);
+}
+.nv-utility-xs {
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-utility-xs);
+  font-weight: var(--nv-fw-utility-xs);
+  line-height: var(--nv-lh-utility-xs);
+  text-transform: uppercase;
+}
+
+/* ── Responsive typography scaling ──
+   Tablet (≤900px): tighten display, maintain heading hierarchy
+   Mobile (≤480px): compact but still legible, min display = 28px
+   ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .nv-display-xl {
+    font-size: 38px !important;
+    line-height: 1.15 !important;
+  }
+  .nv-display-lg {
+    font-size: 30px !important;
+    line-height: 1.25 !important;
+  }
+  .nv-heading-xl {
+    font-size: 24px !important;
+    line-height: 1.35 !important;
+  }
+  .nv-heading-md {
+    font-size: 18px !important;
+  }
+}
+@media (max-width: 480px) {
+  .nv-display-xl {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+  .nv-display-lg {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  .nv-heading-xl {
+    font-size: 20px !important;
+  }
+  .nv-heading-md {
+    font-size: 16px !important;
+  }
+}
+
+
+/* ── Button: Primary ── */
+.nv-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--nv-primary);
+  color: var(--nv-on-primary);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-md);
+  font-weight: var(--nv-fw-button-md);
+  line-height: var(--nv-lh-button-md);
+  padding: var(--nv-btn-primary-pad);
+  height: var(--nv-btn-primary-h);
+  border-radius: var(--nv-rounded-sm);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.nv-btn-primary:hover {
+  background-color: var(--nv-primary-dark);
+  transform: translateY(-1px);
+}
+.nv-btn-primary:active {
+  background-color: var(--nv-primary-dark);
+  transform: translateY(0);
+}
+
+/* ── Button: Outline (light canvas) ── */
+.nv-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--nv-ink);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-md);
+  font-weight: var(--nv-fw-button-md);
+  line-height: var(--nv-lh-button-md);
+  padding: var(--nv-btn-outline-pad);
+  height: var(--nv-btn-primary-h);
+  border-radius: var(--nv-rounded-sm);
+  border: 2px solid var(--nv-primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.nv-btn-outline:hover {
+  background-color: rgba(118,185,0,0.08);
+  transform: translateY(-1px);
+}
+.nv-btn-outline:active {
+  transform: translateY(0);
+}
+
+/* ── Button: Outline on Dark ── */
+.nv-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--nv-on-dark);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-md);
+  font-weight: var(--nv-fw-button-md);
+  line-height: var(--nv-lh-button-md);
+  padding: 11px 24px;
+  height: var(--nv-btn-primary-h);
+  border-radius: var(--nv-rounded-sm);
+  border: 1px solid var(--nv-on-dark);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.nv-btn-outline-dark:hover {
+  background-color: rgba(255,255,255,0.08);
+  transform: translateY(-1px);
+}
+.nv-btn-outline-dark:active {
+  transform: translateY(0);
+}
+
+/* ── Button: Ghost Link ── */
+.nv-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nv-primary);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-md);
+  font-weight: var(--nv-fw-button-md);
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: var(--nv-rounded-none);
+  cursor: pointer;
+  text-decoration: none;
+  transition: gap 0.15s ease;
+}
+.nv-btn-ghost:hover {
+  gap: 10px;
+}
+
+/* ── Badge Tag ── */
+.nv-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--nv-surface-soft);
+  color: var(--nv-body);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-caption-md);
+  font-weight: var(--nv-fw-caption-md);
+  line-height: var(--nv-lh-caption-md);
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--nv-rounded-sm);
+}
+
+@keyframes nvCornerPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(118, 185, 0, 0));
+  }
+  50% {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 4px rgba(118, 185, 0, 0.7));
+  }
+}
+
+@keyframes nvLinePulse {
+  0%, 100% {
+    width: 32px;
+    opacity: 0.8;
+  }
+  50% {
+    width: 48px;
+    opacity: 1;
+  }
+}
+
+.nv-caption-md span {
+  animation: nvLinePulse 4s infinite ease-in-out;
+  transition: width 0.3s ease;
+}
+
+/* Eyebrow Line class */
+.nv-eyebrow-line {
+  width: 32px;
+  height: 2px;
+  background-color: var(--nv-primary);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: nvLinePulse 4s infinite ease-in-out;
+}
+
+/* ── Corner Square ── */
+.nv-corner-sq {
+  position: absolute;
+  width: var(--nv-corner-sq);
+  height: var(--nv-corner-sq);
+  background-color: var(--nv-primary);
+  border-radius: var(--nv-rounded-none);
+  flex-shrink: 0;
+  animation: nvCornerPulse 3s infinite ease-in-out;
+}
+
+
+/* ── Pill Tab ── */
+.nv-pill-tab {
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  color: var(--nv-ink);
+  font-family: var(--nv-font);
+  font-size: var(--nv-fs-button-sm);
+  font-weight: var(--nv-fw-button-sm);
+  padding: var(--nv-pill-tab-pad);
+  border-radius: var(--nv-rounded-sm);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.nv-pill-tab.active,
+.nv-pill-tab[data-active="true"] {
+  background-color: var(--nv-ink);
+  color: var(--nv-on-dark);
+}
+
+/* ── Card Base ── */
+.nv-card {
+  background-color: var(--nv-canvas);
+  border: 1px solid var(--nv-hairline);
+  border-radius: var(--nv-rounded-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Interactive Card (lifts, glows, highlights on hover) */
+.nv-card-interactive {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nv-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--nv-primary) !important;
+}
+
+/* ── Layout Container ── */
+.nv-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--nv-gutter);
+  position: relative;
+  border-left: 1px solid var(--nv-hairline);
+  border-right: 1px solid var(--nv-hairline);
+}
+
+@media (min-width: 576px) {
+  .nv-container {
+    max-width: 540px;
+  }
+}
+@media (min-width: 768px) {
+  .nv-container {
+    max-width: 720px;
+  }
+}
+@media (min-width: 992px) {
+  .nv-container {
+    max-width: 960px;
+  }
+}
+@media (min-width: 1200px) {
+  .nv-container {
+    max-width: 1140px;
+  }
+}
+@media (min-width: 1400px) {
+  .nv-container {
+    max-width: 1320px;
+  }
+}
+
+/* ── Section Rhythm ── */
+.nv-section {
+  padding-block: var(--nv-space-section);
+}
+
+/* ── Inline Link ── */
+.nv-link-inline {
+  color: var(--nv-link-blue);
+  text-decoration: underline;
+}
